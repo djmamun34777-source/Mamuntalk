@@ -28,10 +28,28 @@ jobs:
         with:
           gradle-version: '9.3.1'
 
-      - name: Decode Firebase-matched debug keystore
+      - name: Restore debug.keystore and google-services.json
+        env:
+          DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+          GOOGLE_SERVICES_JSON_B64: ${{ secrets.GOOGLE_SERVICES_JSON_B64 }}
         run: |
-          if [ -f debug.keystore.base64 ]; then
-            base64 -d debug.keystore.base64 > debug.keystore
+          if [ ! -f debug.keystore ]; then
+            if [ -f debug.keystore.base64 ]; then
+              base64 -d debug.keystore.base64 > debug.keystore
+            elif [ -n "$DEBUG_KEYSTORE_B64" ]; then
+              printf '%s' "$DEBUG_KEYSTORE_B64" | base64 -d > debug.keystore
+            else
+              echo "::error::Missing debug.keystore.base64. Download the ZIP from AI Studio and upload debug.keystore.base64 (or set DEBUG_KEYSTORE_B64 secret) so Google Sign-In SHA-1 matches Firebase."
+              exit 1
+            fi
+          fi
+          if [ ! -f app/google-services.json ]; then
+            if [ -n "$GOOGLE_SERVICES_JSON_B64" ]; then
+              printf '%s' "$GOOGLE_SERVICES_JSON_B64" | base64 -d > app/google-services.json
+            else
+              echo "::error::Missing app/google-services.json. AI Studio omits Firebase config on GitHub push for security. Upload app/google-services.json to your private repo or set GOOGLE_SERVICES_JSON_B64 secret."
+              exit 1
+            fi
           fi
 
       - name: Build Debug APK

@@ -1,0 +1,6 @@
+{
+  "name": "Mamun Talk",
+  "description": "Premium Android internet calling and real-time messaging application by Mamun Rana with WebRTC audio/video calling, contacts sync, and Bengali localization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

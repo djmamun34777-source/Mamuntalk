@@ -1,0 +1,243 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile containing unverified phone identifier, display metadata, and privacy preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document ID" },
+        "userHandle": { "type": "string", "description": "Unique Mamun Talk ID (e.g. MT-123456)" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "phoneNumber": { "type": "string", "description": "Unverified phone number identifier entered by user" },
+        "phoneHash": { "type": "string", "description": "SHA-256 hex digest of normalized phone number" },
+        "phoneVerified": { "type": "boolean", "description": "Always false until real SMS verification exists" },
+        "avatarData": { "type": "string", "description": "Optional compressed thumbnail data URI or URL" },
+        "bio": { "type": "string", "description": "Optional user status bio" },
+        "online": { "type": "boolean", "description": "Online presence indicator" },
+        "showOnlineStatus": { "type": "boolean", "description": "Privacy toggle for online status" },
+        "sendReadReceipts": { "type": "boolean", "description": "Privacy toggle for read receipts" },
+        "contactSyncEnabled": { "type": "boolean", "description": "Privacy toggle for contact matching" },
+        "fcmToken": { "type": "string", "description": "Optional Firebase Cloud Messaging registration token" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["userId", "userHandle", "displayName", "phoneNumber", "phoneHash", "phoneVerified", "createdAt", "updatedAt"]
+    },
+    "PhoneHashEntry": {
+      "title": "PhoneHashEntry",
+      "description": "Privacy-preserving SHA-256 phone hash discovery entry without raw phone PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "phoneHash": { "type": "string" },
+        "displayName": { "type": "string" },
+        "userHandle": { "type": "string" },
+        "avatarData": { "type": "string" },
+        "online": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "phoneHash", "displayName", "userHandle", "online", "createdAt", "updatedAt"]
+    },
+    "UserHandleEntry": {
+      "title": "UserHandleEntry",
+      "description": "Exact User ID lookup entry for adding contacts without exposing phone PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "userHandle": { "type": "string" },
+        "displayName": { "type": "string" },
+        "avatarData": { "type": "string" },
+        "online": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "userHandle", "displayName", "online", "createdAt", "updatedAt"]
+    },
+    "SavedContact": {
+      "title": "SavedContact",
+      "description": "Matched or manually added Mamun Talk contact stored privately per user.",
+      "type": "object",
+      "properties": {
+        "contactUid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "userHandle": { "type": "string" },
+        "phoneLabel": { "type": "string" },
+        "avatarData": { "type": "string" },
+        "online": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["contactUid", "displayName", "userHandle", "phoneLabel", "online", "createdAt", "updatedAt"]
+    },
+    "BlockedUser": {
+      "title": "BlockedUser",
+      "description": "User blocked from messaging and calling.",
+      "type": "object",
+      "properties": {
+        "blockedUid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "reason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["blockedUid", "displayName", "createdAt"]
+    },
+    "CallHistoryEntry": {
+      "title": "CallHistoryEntry",
+      "description": "Personal call history entry recording incoming, outgoing, and missed calls.",
+      "type": "object",
+      "properties": {
+        "callId": { "type": "string" },
+        "peerUid": { "type": "string" },
+        "peerName": { "type": "string" },
+        "peerHandle": { "type": "string" },
+        "peerAvatar": { "type": "string" },
+        "callType": { "type": "string", "enum": ["AUDIO", "VIDEO"] },
+        "direction": { "type": "string", "enum": ["INCOMING", "OUTGOING", "MISSED"] },
+        "status": { "type": "string", "enum": ["CONNECTED", "MISSED", "BUSY", "CALL_ENDED", "CALL_FAILED"] },
+        "durationSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["callId", "peerUid", "peerName", "peerHandle", "callType", "direction", "status", "durationSeconds", "createdAt"]
+    },
+    "ChatRoom": {
+      "title": "ChatRoom",
+      "description": "One-to-one or group conversation metadata.",
+      "type": "object",
+      "properties": {
+        "chatType": { "type": "string", "enum": ["direct", "group"] },
+        "memberUids": { "type": "array" },
+        "memberNames": { "type": "object" },
+        "groupName": { "type": "string" },
+        "lastMessageText": { "type": "string" },
+        "lastMessageType": { "type": "string", "enum": ["TEXT", "IMAGE", "VIDEO", "VOICE", "STICKER", "SYSTEM"] },
+        "lastMessageSenderId": { "type": "string" },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatType", "memberUids", "memberNames", "lastMessageText", "lastMessageType", "lastMessageSenderId", "lastMessageAt", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Real-time message in a direct or group chat.",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "messageType": { "type": "string", "enum": ["TEXT", "IMAGE", "VIDEO", "VOICE", "STICKER"] },
+        "text": { "type": "string" },
+        "mediaPayload": { "type": "string" },
+        "mediaDurationMs": { "type": "integer" },
+        "stickerId": { "type": "string" },
+        "status": { "type": "string", "enum": ["SENT", "DELIVERED", "READ"] },
+        "readBy": { "type": "array" },
+        "deleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatId", "memberUids", "senderId", "senderName", "messageType", "text", "status", "readBy", "deleted", "createdAt", "updatedAt"]
+    },
+    "CallSession": {
+      "title": "CallSession",
+      "description": "WebRTC signaling session with accurate real-time call state machine.",
+      "type": "object",
+      "properties": {
+        "callerUid": { "type": "string" },
+        "callerName": { "type": "string" },
+        "callerHandle": { "type": "string" },
+        "callerAvatar": { "type": "string" },
+        "calleeUid": { "type": "string" },
+        "calleeName": { "type": "string" },
+        "calleeHandle": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "callType": { "type": "string", "enum": ["AUDIO", "VIDEO"] },
+        "status": { "type": "string", "enum": ["CALLING", "RINGING", "CONNECTED", "RECONNECTING", "BUSY", "CALL_ENDED", "CALL_FAILED"] },
+        "offerSdp": { "type": "string" },
+        "answerSdp": { "type": "string" },
+        "connectedAt": { "type": "string", "format": "date-time" },
+        "endedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["callerUid", "callerName", "callerHandle", "calleeUid", "calleeName", "calleeHandle", "participantUids", "callType", "status", "offerSdp", "createdAt", "updatedAt"]
+    },
+    "IceCandidateDoc": {
+      "title": "IceCandidateDoc",
+      "description": "WebRTC ICE candidate exchanged over Firestore signaling.",
+      "type": "object",
+      "properties": {
+        "callId": { "type": "string" },
+        "senderUid": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "sdpMid": { "type": "string" },
+        "sdpMLineIndex": { "type": "integer" },
+        "sdp": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["callId", "senderUid", "participantUids", "sdpMid", "sdpMLineIndex", "sdp", "createdAt"]
+    },
+    "AbuseReport": {
+      "title": "AbuseReport",
+      "description": "Immutable user safety and abuse report.",
+      "type": "object",
+      "properties": {
+        "reporterUid": { "type": "string" },
+        "reportedUid": { "type": "string" },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterUid", "reportedUid", "reason", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and settings owned strictly by userId."
+    },
+    "/phone_hashes/{hashId}": {
+      "schema": { "$ref": "#/entities/PhoneHashEntry" },
+      "description": "Privacy-preserving SHA-256 phone hash contact discovery table."
+    },
+    "/user_handles/{handleKey}": {
+      "schema": { "$ref": "#/entities/UserHandleEntry" },
+      "description": "Exact Mamun Talk User ID lookup directory."
+    },
+    "/users/{userId}/contacts/{contactUid}": {
+      "schema": { "$ref": "#/entities/SavedContact" },
+      "description": "User's synced and added Mamun Talk contacts."
+    },
+    "/users/{userId}/blocked/{blockedUid}": {
+      "schema": { "$ref": "#/entities/BlockedUser" },
+      "description": "User's blocked accounts list."
+    },
+    "/users/{userId}/call_history/{entryId}": {
+      "schema": { "$ref": "#/entities/CallHistoryEntry" },
+      "description": "User's call log entries."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatRoom" },
+      "description": "Direct and group chat metadata."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to a direct or group chat."
+    },
+    "/calls/{callId}": {
+      "schema": { "$ref": "#/entities/CallSession" },
+      "description": "Active and recent WebRTC signaling sessions."
+    },
+    "/calls/{callId}/candidates/{candidateId}": {
+      "schema": { "$ref": "#/entities/IceCandidateDoc" },
+      "description": "ICE candidates for a WebRTC call session."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/AbuseReport" },
+      "description": "User abuse reports."
+    }
+  }
+}

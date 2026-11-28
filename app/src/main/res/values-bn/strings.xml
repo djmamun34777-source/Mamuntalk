@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mamun Talk</string>
+    <string name="brand_owner">MAMUN RANA</string>
+    <string name="tagline">সংযোগ • চ্যাট • কল</string>
+    <string name="splash_by">নির্মাতা: MAMUN RANA</string>
+    <string name="splash_loading">লোড হচ্ছে…</string>
+    <string name="welcome_title">MAMUN TALK-এ স্বাগতম</string>
+    <string name="welcome_subtitle">আপনার বন্ধু এবং প্রিয়জনদের সাথে যুক্ত থাকুন</string>
+    <string name="sign_in_google">Google দিয়ে সাইন ইন করুন</string>
+    <string name="terms_notice">এগিয়ে যাওয়ার মাধ্যমে আপনি আমাদের শর্তাবলী ও গোপনীয়তা নীতিতে সম্মত হচ্ছেন</string>
+    <string name="tab_chats">চ্যাট</string>
+    <string name="tab_calls">কল</string>
+    <string name="tab_contacts">কন্টাক্ট</string>
+    <string name="tab_settings">সেটিংস</string>
+    <string name="channel_incoming_calls">ইনকামিং কল</string>
+    <string name="channel_active_calls">চলমান কল</string>
+    <string name="channel_messages">বার্তা</string>
+    <string name="call_service_ongoing">Mamun Talk কল চলছে</string>
+    <string name="incoming_call_title">ইনকামিং কল</string>
+    <string name="accept">গ্রহণ করুন</string>
+    <string name="decline">প্রত্যাখ্যান</string>
+</resources>
